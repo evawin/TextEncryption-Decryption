@@ -1,0 +1,160 @@
+Java project for text encryption and decryption 
+
+Evanna Winters G00472940 
+
+ version: 21.0.7 
+
+Description 
+
+This is a console-based text encryption/decryption application that converts normal text into numerical codes using a dictionary-based encoding system. A CSV file contains words including suffixes with associated codes. The app reads word-to-code mappings from a CSV file and provides intelligent suffix handling for complex word forms which are not directly found in the dictionary. 
+
+To Run 
+
+'c:\Users\evann\New folder\OOSD SEM1\Project'; & 'C:\Program Files\Java\jdk1.8.0_202\bin\java.exe' '-cp' 'C:\Users\evann\AppData\Roaming\Code\User\workspaceStorage\ddb10d1005984defcb2366f8424bbf13\redhat.java\jdt_ws\Project_8b712e6c\bin' 'ie.atu.sw.Runner'  
+  
+
+Then navigate through console options to: 
+
+Load your encoding dictionary (CSV file) (encodings.csv) 
+
+Choose encryption or decryption 
+
+Process files or individual messages 
+
+If the dictionary file is not specified, the application will prompt for the file path. The system requires a properly formatted CSV file with word-code pairs. 
+
+Design Rationale 
+
+Object-Oriented Architecture 
+
+Following principles from Object-Oriented Software Development lectures, the system employs a three-class design: 
+
+LookUpTable: Encapsulates dictionary data and lookup operations 
+
+TextProcessor: Contains all encryption/decryption logic 
+
+Runner: Manages user interface and file operations 
+
+This separation of concerns ensures maintainability and follows the Single Responsibility Principle discussed in lecturers. 
+
+Array-Based Data Structures 
+
+Rather than using Collections framework, the implementation uses fixed-size arrays as emphasized in early programming labs which: 
+
+Demonstrates fundamental data structure understanding 
+
+Provides predictable memory usage 
+
+Simplifies debugging for learning purposes 
+
+is better for beginner-level programming concepts 
+
+CSV-Driven Configuration 
+
+The decision to read all suffixes and words from CSV files (rather than hardcoding) reflects the Data-Driven Design principles covered in software architecture lectures. This approach: 
+
+Enables dictionary customization without code changes 
+
+Supports multiple languages or domains 
+
+Demonstrates file I/O concepts from practical programming labs 
+
+Recursive Algorithm Design 
+
+The word encoding algorithm uses recursion to handle complex word structures. This part was trickier to implement and used concepts from the Algorithm design module. However this  allows the system to break down unknown words into recognizable components systematically. 
+
+Features 
+
+1. LookUpTable.java – Centralized Dictionary Storage 
+
+Purpose: Acts as the core dictionary for all words, suffixes, punctuation marks, and their associated numeric codes. 
+
+Key Features: 
+
+CSV Dictionary Loading – Reads and stores term–code pairs from a CSV file. 
+
+Capacity Control – Limits dictionary size to a defined maximum (to prevent memory overflow). 
+
+Exact Match Search – Retrieves a code for an exact word match. 
+
+Suffix Matching – Detects any suffix patterns which have been stored in the dictionary with a @@ prefix. 
+
+Reverse Lookup – Retrieves the original word or suffix for a given code. 
+
+Data Access Methods – Provides getters for size, terms, and codes for external use. 
+
+ TextProcessor.java – Text Encryption and Decryption  
+
+Purpose: Converts between plain text and the codes and vice versa. 
+
+Key Features: 
+
+Encryption: Exact Word Encoding – Direct mapping of known words to numeric codes. Suffix Handling – Splits words into base + suffix parts using dictionary suffix entries (prefixed with @@). 
+
+English Spelling Rules – Uses grammar rules  like: 
+
+Adding/removing trailing "e" 
+
+Handling doubled consonants 
+
+Changing "i" to "y" 
+
+Punctuation Encoding – Encodes common punctuation marks into numeric codes. 
+
+Unknown Words Handling – Uses 0 to mark unknown words. 
+
+Decryption: 
+
+Converts numeric codes back into words. 
+
+Restores suffixes and punctuation. 
+
+Uses placeholders (????) for unknown codes. 
+
+Recursive Encoding Strategy: 
+
+Splits words into multiple parts if no exact match is found. 
+
+Tries multiple suffix lengths. 
+
+File Processing: 
+
+EncryptFile – Reads a text file and outputs encrypted codes. 
+
+DecryptFile – Reads encoded numeric files and restores readable text. 
+
+ 
+
+ Runner.java – Main Application Controller 
+
+Purpose: Provides the user interface for interacting with the system via the console. 
+
+Key Features: 
+
+Interactive Menu: 
+
+Option 1 – Encrypt a text file. 
+
+Option 2 – Decrypt a text file. 
+
+Option 3 – Encrypt a single typed message. 
+
+Option 4 – Decrypt a single typed sequence of codes. 
+
+Option 5 – Exit the program. 
+
+Dictionary : 
+
+Loads dictionary from a CSV file at program start. 
+
+Error Handling: 
+
+Catches and reports invalid file paths, unreadable files, or wrong input formats. 
+
+User Guidance: 
+
+ Prompts for file paths and input data. 
+
+ 
+
+ 
